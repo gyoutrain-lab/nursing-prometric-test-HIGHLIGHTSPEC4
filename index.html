@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurse Specialist Mastery Exam: Days 1, 2, 3, and 4</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f7f6; }
+        .header { background-color: #2c3e50; color: white; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 30px; }
+        .progress-container { width: 100%; background-color: #ddd; border-radius: 10px; margin-bottom: 20px; }
+        .progress-bar { height: 20px; background-color: #27ae60; width: 0%; border-radius: 10px; transition: width 0.3s; }
+        #name-screen { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+        .question-card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: none; }
+        .question-card.active { display: block; }
+        .option { display: block; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; transition: 0.2s; }
+        .option:hover { background-color: #ecf0f1; }
+        .option.selected { background-color: #3498db; color: white; border-color: #2980b9; }
+        .btn-nav { background-color: #2c3e50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 20px; }
+        .btn-nav:disabled { background-color: #95a5a6; }
+        #results-screen { display: none; background: white; padding: 30px; border-radius: 8px; text-align: center; }
+        .rationale { display: none; margin-top: 15px; padding: 15px; background-color: #e8f6f3; border-left: 5px solid #1abc9c; font-size: 0.9em; text-align: left; }
+        .input-group { margin: 20px 0; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: bold; }
+        .input-group input { padding: 10px; width: 60%; border: 1px solid #ccc; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Nurse Specialist Mastery Exam</h1>
+    <p>Comprehensive Synthesis: Days 1, 2, 3, and 4</p>
+</div>
+
+<div id="name-screen">
+    <h2>Welcome to Test Mastery</h2>
+    <div class="input-group">
+        <label for="examinee-name">Enter Your Name:</label>
+        <input type="text" id="examinee-name" placeholder="John Doe">
+    </div>
+    <button class="btn-nav" onclick="startQuiz()">Start Exam</button>
+</div>
+
+<div class="progress-container">
+    <div class="progress-bar" id="progress-bar"></div>
+</div>
+
+<div id="quiz-container">
+    </div>
+
+<div id="results-screen">
+    <h2>Exam Complete</h2>
+    <p><strong>Examinee:</strong> <span id="display-name"></span></p>
+    <p id="score-text"></p>
+    <p id="percentage-text"></p>
+    <button class="btn-nav" onclick="location.reload()">Restart Exam</button>
+</div>
+
+<script>
+    const questions = [
+        // --- DAY 1: Advanced Clinical Synthesis ---
+        {
+            q: "[Day 1] A 45-year-old male with heart failure is admitted with acute shortness of breath. The nurse notes bilateral crackles and a brain natriuretic peptide (BNP) level of 1,200 pg/mL. Which action by the nurse specialist best demonstrates the 'Evaluation' phase?",
+            options: [
+                "Administering the prescribed dose of IV Furosemide.",
+                "Comparing the current BNP and lung sounds to baseline findings from 24 hours ago.",
+                "Auscultating the patient's breath sounds and documenting the presence of crackles.",
+                "Teaching the patient about a low-sodium diet."
+            ],
+            correct: 1,
+            rationale: "Evaluation requires judging progress by comparing new data against previous baselines to see if interventions worked."
+        },
+        {
+            q: "[Day 1] A 28-year-old pregnant patient at 34 weeks gestation presents with sudden, painless, bright red vaginal bleeding. Based on Specialist safety domains, what is the priority nursing action?",
+            options: [
+                "Perform a sterile vaginal exam to check for cervical dilation.",
+                "Assess fetal heart rate and initiate continuous external monitoring.",
+                "Prepare the patient for an immediate emergency C-section.",
+                "Administer Oxytocin to control the bleeding."
+            ],
+            correct: 1,
+            rationale: "Painless bleeding is a hallmark of Placenta Previa. Vaginal exams are strictly contraindicated as they can trigger catastrophic hemorrhage. Fetal assessment is the priority."
+        },
+        {
+            q: "[Day 1] A patient with a head injury has clear fluid leaking from the nose. What is the specialist's best rationale for testing this fluid for glucose?",
+            options: [
+                "To determine if the patient has undiagnosed diabetes.",
+                "To confirm if the fluid is Cerebrospinal Fluid (CSF).",
+                "To check for a common sinus infection.",
+                "To identify the presence of bacteria."
+            ],
+            correct: 1,
+            rationale: "CSF naturally contains glucose. Its presence in nasal drainage confirms a dural tear and potential skull fracture."
+        },
+        {
+            q: "[Day 1] A specialist discovers a medication error has occurred. What is the management priority?",
+            options: [
+                "Immediately fill out an incident report.",
+                "Assess the patient's vital signs and clinical status.",
+                "Call the pharmacy to check the supply chain.",
+                "Notify the supervisor to assign blame."
+            ],
+            correct: 1,
+            rationale: "The Nursing Process always starts with assessment. Before reporting or documenting, the nurse must ensure the patient is physically stable."
+        },
+        {
+            q: "[Day 1] A patient with Chronic Kidney Disease (CKD) has a potassium level of 6.8 mEq/L. Which ECG change is the specialist most likely to observe?",
+            options: [
+                "Prominent U waves and flat T waves.",
+                "Tall, peaked T waves and a widened QRS complex.",
+                "ST-segment elevation in contiguous leads.",
+                "A shortened PR interval."
+            ],
+            correct: 1,
+            rationale: "Hyperkalemia accelerates repolarization, causing 'peaked' T waves, and slows conduction, leading to a widened QRS."
+        },
+        {
+            q: "[Day 1] A patient with Chronic Obstructive Pulmonary Disease (COPD) is receiving oxygen via a nasal cannula at 2L/min. The nurse technician reports an oxygen saturation of 89%. What is the best rationale for the specialist to maintain this current rate?",
+            options: [
+                "89% is a dangerously low level for any patient.",
+                "Increasing oxygen too high can abolish the patient's stimulus to breathe.",
+                "The nurse technician likely obtained an inaccurate reading.",
+                "Oxygen is only effective if given at 6L/min or higher."
+            ],
+            correct: 1,
+            rationale: "In some COPD patients, the stimulus to breathe is low O2 rather than high CO2. Over-oxygenating can lead to respiratory depression."
+        },
+        {
+            q: "[Day 1] A nurse specialist is reviewing a research article to update the unit's pressure ulcer protocol. Which level of evidence is considered the 'Gold Standard' for changing clinical practice?",
+            options: [
+                "A single descriptive or qualitative study.",
+                "Expert opinion from a renowned specialist.",
+                "A systematic review or meta-analysis of randomized controlled trials (RCTs).",
+                "A case-control study with a small sample size."
+            ],
+            correct: 2,
+            rationale: "Systematic reviews and meta-analyses sit at the top of the pyramid because they synthesize findings from multiple high-quality RCTs."
+        },
+        {
+            q: "[Day 1] An elderly patient with dementia is found wandering the halls. A staff member suggests applying wrist restraints. What is the specialist's best response based on ethical standards?",
+            options: [
+                "Apply them immediately to prevent a fall.",
+                "We should try alternative methods like a bed alarm or family presence first.",
+                "Restraints are the most effective way to manage agitation.",
+                "As long as the doctor orders it later, we can apply them now."
+            ],
+            correct: 1,
+            rationale: "Ethically and legally, nurses must exhaust all non-physical alternatives before infringing on a patient's freedom of movement."
+        },
+        {
+            q: "[Day 1] A nurse specialist is assigned a patient with Acute Respiratory Distress Syndrome (ARDS) on a ventilator. The patient's PaO2/FiO2 ratio is 150. What does this value indicate?",
+            options: [
+                "The patient is improving and ready for weaning.",
+                "The patient has a severe impairment in gas exchange.",
+                "The patient is experiencing mild hypoxemia.",
+                "The patient is hyperventilating due to pain."
+            ],
+            correct: 1,
+            rationale: "A ratio below 200 is a diagnostic hallmark of ARDS, signifying that the lungs are failing to transfer oxygen effectively to the blood."
+        },
+        {
+            q: "[Day 1] A nurse specialist is teaching a new graduate about the 'Right of Delegation.' Which factor is most critical when deciding if a task is 'Right' for a technician?",
+            options: [
+                "The technician's years of experience in the hospital.",
+                "Whether the task requires clinical judgment or interpretation of data.",
+                "The current workload of the other nurses on the unit.",
+                "If the patient's family prefers the technician to perform the task."
+            ],
+            correct: 1,
+            rationale: "Delegation is strictly for routine, predictable tasks. If a task requires any level of assessment or judgment, it cannot be delegated."
+        },
+        {
+            q: "[Day 1] A 60-year-old female is admitted with a suspected Myocardial Infarction (MI). The nurse specialist knows that women may present with 'atypical' symptoms. Which symptom is most commonly associated with MI in female patients?",
+            options: [
+                "Crushing substernal chest pain radiating to the left arm.",
+                "Extreme fatigue, nausea, and epigastric pain.",
+                "Sudden onset of a high fever and productive cough.",
+                "Sharp, pleuritic chest pain that worsens with a deep breath."
+            ],
+            correct: 1,
+            rationale: "Women often do not experience the 'classic' chest pain; instead, they present with fatigue and GI symptoms, which often leads to delayed treatment."
+        },
+        {
+            q: "[Day 1] A patient with cirrhosis and ascites is scheduled for a paracentesis. What is the specialist's priority rationale for asking the patient to void (urinate) before the procedure?",
+            options: [
+                "To prevent the patient from being uncomfortable during the long procedure.",
+                "To reduce the risk of accidental bladder puncture during needle insertion.",
+                "To ensure an accurate measurement of the patient's weight after the procedure.",
+                "To prevent the patient from developing a urinary tract infection."
+            ],
+            correct: 1,
+            rationale: "A full bladder rises into the abdominal cavity. Voiding ensures the bladder is contracted and out of the path of the paracentesis needle."
+        },
+        {
+            q: "[Day 1] A 10-year-old child is admitted with a diagnosis of Osteomyelitis. Based on the Maternal-Child Specialist domain, which intervention is the priority for this patient?",
+            options: [
+                "Encouraging high-impact physical activity to strengthen the bone.",
+                "Ensuring the consistent and timely administration of long-term IV antibiotics.",
+                "Applying warm compresses to the site to increase circulation.",
+                "Starting the child on a low-calcium diet to reduce bone density."
+            ],
+            correct: 1,
+            rationale: "Because bone tissue has a limited blood supply, eradicating deep-seated infection requires a rigorous 4-6 week course of IV antimicrobial therapy."
+        },
+        {
+            q: "[Day 1] A nurse specialist is conducting an initial assessment on a patient with a head injury. The specialist notes the patient has 'Clear fluid' leaking from the nose. What is the best rationale for the specialist to check this fluid for glucose?",
+            options: [
+                "To determine if the patient has underlying undiagnosed diabetes.",
+                "To confirm if the fluid is Cerebrospinal Fluid (CSF).",
+                "To see if the patient is suffering from a common cold or sinus infection.",
+                "To check for the presence of bacteria in the nasal passage."
+            ],
+            correct: 1,
+            rationale: "Mucus contains no sugar, but CSF does. A positive glucose test confirms a dural tear, placing the patient at high risk for meningitis."
+        },
+        {
+            q: "[Day 1] A patient with a history of severe depression and suicidal ideation is being discharged. According to the Specialist ethical and safety blueprint, what is the most important component of the discharge plan?",
+            options: [
+                "Providing the patient with a 3-month supply of their antidepressant medication.",
+                "Establishing a 'Contract for Safety' and providing a 24-hour crisis hotline number.",
+                "Telling the patient to avoid all stressful situations for the next month.",
+                "Scheduling a follow-up appointment for six weeks after discharge."
+            ],
+            correct: 1,
+            rationale: "The period immediately following discharge is the highest risk for suicide. A safety contract and immediate help access are the primary life-saving interventions."
+        },
+        {
+            q: "[Day 1] A nurse specialist is caring for a patient on a heparin drip. The patient's latest aPTT is 110 seconds (Control: 30 seconds). What is the nurse's priority rationale for holding the drip?",
+            options: [
+                "The heparin is no longer effective because the aPTT is too high.",
+                "The patient is at extremely high risk for spontaneous hemorrhage.",
+                "The patient has likely developed a resistance to heparin therapy.",
+                "The nurse needs to wait for the next dose of Warfarin to be administered."
+            ],
+            correct: 1,
+            rationale: "For heparin, the goal is usually 1.5-2.5 times the control. At 110 seconds, the blood is critically thin, risking internal bleeding."
+        },
+        {
+            q: "[Day 1] A nurse specialist is working in a disaster area and uses the START triage system. A victim is found with a respiratory rate of 34, capillary refill of 4 seconds, and is unable to follow simple commands. What tag color should be assigned?",
+            options: [
+                "Green (Minor)",
+                "Yellow (Delayed)",
+                "Red (Immediate)",
+                "Black (Expectant)"
+            ],
+            correct: 2,
+            rationale: "If RR > 30, Cap Refill > 2 seconds, or the patient cannot follow commands, they are tagged RED for immediate life-saving intervention."
+        },
+        {
+            q: "[Day 1] A patient with systemic lupus erythematosus (SLE) is being taught about lifestyle modifications. Which specialist-level recommendation is most important for preventing a flare-up?",
+            options: [
+                "Avoiding all dairy products and red meat.",
+                "Using high-SPF sunscreen and avoiding direct sunlight.",
+                "Increasing daily caffeine intake to combat fatigue.",
+                "Stopping all medications as soon as the symptoms improve."
+            ],
+            correct: 1,
+            rationale: "UV light is a major trigger for SLE. Sun exposure can cause not just skin rashes, but systemic organ inflammation."
+        },
+        {
+            q: "[Day 1] An infant is born to a mother who is HIV-positive. What is the specialist's priority rationale for administering Zidovudine (AZT) to the newborn immediately after birth?",
+            options: [
+                "To cure the infant of the HIV infection acquired in utero.",
+                "To reduce the risk of vertical transmission of the virus from mother to child.",
+                "To prevent the infant from developing childhood leukemia.",
+                "To boost the infant's immune system against common nursery infections."
+            ],
+            correct: 1,
+            rationale: "Administering AZT within 6-12 hours of birth significantly lowers the risk of the baby converting to HIV-positive status."
+        },
+        {
+            q: "[Day 1] A nurse specialist is assessing a patient with a cast on the right lower leg. The patient reports severe pain that is not relieved by elevation or morphine. The toes are pale with a capillary refill of 5 seconds. What is the priority rationale for notifying the surgeon?",
+            options: [
+                "The patient is experiencing an allergic reaction to the cast material.",
+                "The patient has likely developed Compartment Syndrome.",
+                "The morphine dose was insufficient for the patient's size.",
+                "The patient is simply anxious about being in a cast for the first time."
+            ],
+            correct: 1,
+            rationale: "Pain out of proportion to the injury that does not respond to opioids, combined with pale skin and slow refill, indicates muscle ischemia due to high pressure."
+        },
+        {
+            q: "[Day 1] A specialist is caring for a patient with a Sengstaken-Blakemore tube in place for bleeding esophageal varices. The patient suddenly develops severe respiratory distress. What is the nurse's first immediate action?",
+            options: [
+                "Call the physician and wait for further instructions.",
+                "Increase the suction on the gastric aspiration port.",
+                "Cut the tube ports with scissors and remove the tube.",
+                "Administer 100% oxygen via a non-rebreather mask."
+            ],
+            correct: 2,
+            rationale: "If the esophageal balloon migrates upward, it blocks the airway. The only way to restore ventilation immediately is to cut the tube to deflate all balloons."
+        },
+        {
+            q: "[Day 1] A nurse specialist is teaching a patient with heart failure about fluid restriction. Which action by the patient best indicates that the teaching was effective?",
+            options: [
+                "The patient states they will drink whenever they feel thirsty.",
+                "The patient weighs themselves daily and reports a gain of 1.5kg in two days.",
+                "The patient promises to eat more green leafy vegetables.",
+                "The patient stops taking their diuretic if they have to go out for the day."
+            ],
+            correct: 1,
+            rationale: "Daily weights are the Gold Standard for monitoring fluid volume in heart failure. Reporting a sudden gain shows the patient understands the need for clinical monitoring."
+        },
+        {
+            q: "[Day 1] According to the SCFHS specialist blueprint, what is the management priority when a nurse discovers a medication error has occurred?",
+            options: [
+                "Immediately fill out an incident report before telling anyone.",
+                "Assess the patient's vital signs and clinical status.",
+                "Call the pharmacy to see if the wrong medication was sent.",
+                "Hide the error if the patient doesn't show any symptoms."
+            ],
+            correct: 1,
+            rationale: "Consistent with the Assessment phase of the nursing process, the nurse must first determine if the error caused physiological harm before proceeding to administrative reporting."
+        },
+        {
+            q: "[Day 1] A patient with chronic kidney disease (CKD) has a potassium level of 6.8 mEq/L. Which ECG change is the specialist most likely to observe?",
+            options: [
+                "Prominent U waves and a flat T wave.",
+                "Tall, peaked T waves and a widened QRS complex.",
+                "ST-segment elevation in two or more contiguous leads.",
+                "A shortened PR interval and a delta wave."
+            ],
+            correct: 1,
+            rationale: "Elevated potassium levels disrupt cardiac repolarization, causing characteristic tall tented T waves and eventually widening the QRS."
+        },
+        {
+            q: "[Day 1] A 75-year-old patient is admitted with a hip fracture. The specialist knows that this patient is at high risk for a Fat Embolism. Which clinical finding is the most specific indicator of this complication?",
+            options: [
+                "Generalized weakness and a low-grade fever.",
+                "A petechial rash over the chest, neck, and axilla.",
+                "An increased white blood cell count and localized swelling.",
+                "Persistent constipation and urinary retention."
+            ],
+            correct: 1,
+            rationale: "While hypoxia and confusion are common in many emboli, the appearance of petechiae on the upper body is a unique, late-stage sign of Fat Embolism Syndrome."
+        },
+
+        // --- DAY 2: Advanced Cardiovascular & Hemodynamic Mastery ---
+        {
+            q: "[Day 2] A patient in the ICU has a Central Venous Pressure (CVP) of 2 mmHg and a heart rate of 115 bpm. Which intervention should the nurse specialist anticipate first?",
+            options: [
+                "Administration of a potent diuretic.",
+                "Rapid infusion of a 500 mL Isotonic bolus.",
+                "Initiation of a Norepinephrine drip.",
+                "Preparing for emergency pericardiocentesis."
+            ],
+            correct: 1,
+            rationale: "A low CVP combined with tachycardia indicates hypovolemia; fluid resuscitation is prioritized."
+        },
+        {
+            q: "[Day 2] A specialist is monitoring a patient with an Arterial Line. The nurse observes that the waveform is 'damped' (flattened). What is the priority nursing action?",
+            options: [
+                "Notify the physician immediately for a line replacement.",
+                "Check the tubing for kinks and perform a 'square wave' flush test.",
+                "Re-zero the transducer at the level of the 4th intercostal space.",
+                "Administer a vasodilator to improve peripheral flow."
+            ],
+            correct: 1,
+            rationale: "A damped waveform usually represents a mechanical issue. Checking for kinks and performing the flush test helps verify the source."
+        },
+        {
+            q: "[Day 2] A patient develops Ventricular Tachycardia (VT) on the monitor. The specialist assesses the patient and finds them awake, talking, but complaining of palpitations. Blood pressure is 120/80 mmHg. What is the priority action?",
+            options: [
+                "Immediate unsynchronized defibrillation at 200 Joules.",
+                "Administration of IV Amiodarone or Lidocaine.",
+                "Performing immediate synchronized cardioversion.",
+                "Initiating high-quality chest compressions."
+            ],
+            correct: 1,
+            rationale: "Because the patient is stable and conscious with a pulse, medical management is used instead of electricity."
+        },
+        {
+            q: "[Day 2] A patient with an Acute Myocardial Infarction develops a new, high-pitched systolic murmur at the apex and sudden respiratory distress. What complication does the specialist suspect?",
+            options: [
+                "Development of a Pulmonary Embolism.",
+                "Papillary muscle rupture leading to acute Mitral Regurgitation.",
+                "Post-infarction pericarditis.",
+                "Right ventricular failure."
+            ],
+            correct: 1,
+            rationale: "A new murmur after an MI often indicates a papillary muscle rupture, which is a surgical emergency."
+        },
+        {
+            q: "[Day 2] Which hemodynamic profile is most consistent with Cardiogenic Shock?",
+            options: [
+                "Low CVP, Low PAOP, High Cardiac Output.",
+                "High CVP, High PAOP, Low Cardiac Output.",
+                "Low CVP, Low PAOP, Low Cardiac Output.",
+                "Normal CVP, Normal PAOP, High Cardiac Output."
+            ],
+            correct: 1,
+            rationale: "In cardiogenic shock, pump failure causes volume and pressure to back up while output is low."
+        },
+        {
+            q: "[Day 2] A patient with an intra-arterial line has a blood pressure reading of 82/40 mmHg. The nurse specialist notes that the transducer is positioned 3 inches below the phlebostatic axis. What is the specialist’s priority interpretation?",
+            options: [
+                "The blood pressure is accurately reflecting a hypotensive crisis.",
+                "The blood pressure reading is falsely elevated due to the transducer height.",
+                "The blood pressure reading is falsely low due to the transducer height.",
+                "Transducer height does not affect the accuracy of mean arterial pressure (MAP)."
+            ],
+            correct: 1,
+            rationale: "Positioning the transducer below the axis makes the reading falsely high."
+        },
+        {
+            q: "[Day 2] The specialist is caring for a patient in Early Septic Shock. Which clinical finding is the most characteristic of this specific phase?",
+            options: [
+                "Cool, clammy skin and a CVP of 12 mmHg.",
+                "Warm, flushed skin and a high Cardiac Output (CO).",
+                "Bradycardia and a widened pulse pressure.",
+                "Severe peripheral edema and a low heart rate."
+            ],
+            correct: 1,
+            rationale: "Early sepsis is characterized by massive vasodilation leading to warm skin and high output."
+        },
+        {
+            q: "[Day 2] A patient in the CCU develops Torsades de Pointes. After checking for a pulse and finding the patient is hemodynamically unstable, which medication should the specialist prepare to administer?",
+            options: [
+                "IV Adenosine rapid push.",
+                "IV Magnesium Sulfate.",
+                "IV Epinephrine 1:10,000.",
+                "IV Calcium Gluconate."
+            ],
+            correct: 1,
+            rationale: "Magnesium is the drug of choice to stabilize the myocardial membrane and correct Torsades."
+        },
+        {
+            q: "[Day 2] A nurse specialist is titrating Dopamine for a patient in Cardiogenic Shock. What is the primary intended effect of Dopamine at a 'cardiac' dose?",
+            options: [
+                "To cause profound peripheral vasoconstriction.",
+                "To increase myocardial contractility (Inotropy).",
+                "To promote rapid diuresis and renal vasodilation.",
+                "To decrease the heart rate and myocardial oxygen demand."
+            ],
+            correct: 1,
+            rationale: "At medium doses, Dopamine stimulates Beta-1 receptors to improve the pump without maximum vasoconstriction."
+        },
+        {
+            q: "[Day 2] A patient with a Pulmonary Artery (PA) catheter has a PA Wedge Pressure (PAOP) of 22 mmHg. What is the specialist's best interpretation of this finding?",
+            options: [
+                "The patient is severely dehydrated and needs a fluid bolus.",
+                "The patient is experiencing Left-sided heart failure or fluid overload.",
+                "The patient has a Pulmonary Embolism.",
+                "The PA catheter has migrated into the right ventricle."
+            ],
+            correct: 1,
+            rationale: "Elevated PAOP reflects high pressure in the left side of the heart, which indicates congestion or failure."
+        },
+        {
+            q: "[Day 2] A specialist is calculating a patient's Mean Arterial Pressure (MAP) using a blood pressure of 90/60 mmHg. Which calculation and result are correct?",
+            options: [
+                "(90+60)/2=75 mmHg.",
+                "[(2×60)+90]/3=70 mmHg.",
+                "(90−60)+60=90 mmHg.",
+                "(90×60)/100=54 mmHg."
+            ],
+            correct: 1,
+            rationale: "The MAP formula weights diastole more heavily: [(2 x DBP) + SBP] / 3."
+        },
+        {
+            q: "[Day 2] A patient with a history of Infective Endocarditis suddenly develops a loud, blowing diastolic murmur at the left sternal border and signs of acute pulmonary edema. Which valvular complication does the specialist suspect?",
+            options: [
+                "Acute Mitral Stenosis.",
+                "Acute Aortic Regurgitation.",
+                "Tricuspid Valve Prolapse.",
+                "Pulmonic Stenosis."
+            ],
+            correct: 1,
+            rationale: "Aortic regurgitation occurs during diastole; acute onset causes backflow and flash pulmonary edema."
+        },
+        {
+            q: "[Day 2] During a cardiac arrest, the specialist observes Ventricular Fibrillation (VF) on the monitor. What is the priority intervention according to ACLS Specialist standards?",
+            options: [
+                "Immediate administration of IV Epinephrine 1 mg.",
+                "Immediate unsynchronized defibrillation.",
+                "Synchronized cardioversion at 50 Joules.",
+                "Endotracheal intubation and mechanical ventilation."
+            ],
+            correct: 1,
+            rationale: "For shockable rhythms like VF, early electrical defibrillation is the priority."
+        },
+        {
+            q: "[Day 2] A patient is receiving a continuous infusion of Nitroprusside for a hypertensive crisis. The patient begins to exhibit confusion, agitation, and a metabolic acidosis. Which complication is the specialist most concerned about?",
+            options: [
+                "Acute renal failure from hypotension.",
+                "Cyanide toxicity.",
+                "Hypertensive encephalopathy.",
+                "Serotonin syndrome."
+            ],
+            correct: 1,
+            rationale: "Nitroprusside contains cyanide, and its prolonged or high-dose use can cause toxic CNS and metabolic changes."
+        },
+        {
+            q: "[Day 2] A nurse specialist is analyzing a rhythm strip and notes PR intervals that progressively lengthen until a QRS complex is dropped. What is the correct identification of this rhythm?",
+            options: [
+                "First-degree AV block.",
+                "Second-degree AV block, Mobitz Type I (Wenckebach).",
+                "Second-degree AV block, Mobitz Type II.",
+                "Third-degree (Complete) heart block."
+            ],
+            correct: 1,
+            rationale: "Mobitz I (Wenckebach) displays a progressively longer PR interval followed by a dropped beat."
+        },
+        {
+            q: "[Day 2] A patient with an Intra-Aortic Balloon Pump (IABP) is being monitored by the nurse specialist. Which physiological effect should the nurse identify as the primary benefit of balloon inflation during diastole?",
+            options: [
+                "Decreasing the workload of the right ventricle.",
+                "Increasing coronary artery perfusion pressure.",
+                "Reducing the patient's systemic vascular resistance (afterload).",
+                "Improving the patient's oxygen saturation in the peripheral tissues."
+            ],
+            correct: 1,
+            rationale: "The balloon inflates during diastole to push blood back toward the coronary arteries, improving myocardial oxygen supply."
+        },
+        {
+            q: "[Day 2] A patient is admitted with a Third-Degree (Complete) Heart Block. The nurse specialist notes a heart rate of 28 bpm and the patient is non-responsive to Atropine. What is the immediate management priority?",
+            options: [
+                "Administration of a 500 mL fluid bolus of Normal Saline.",
+                "Preparation for emergency synchronized cardioversion at 100 Joules.",
+                "Initiation of Transcutaneous Pacing (TCP).",
+                "Administering a second dose of 1 mg Atropine."
+            ],
+            correct: 2,
+            rationale: "Since Atropine is ineffective for complete heart block, external pacing is required to maintain perfusion."
+        },
+        {
+            q: "[Day 2] A specialist is caring for a patient with heart failure who is categorized as NYHA Class IV. Which clinical description best fits this classification?",
+            options: [
+                "Symptoms occur only with strenuous physical activity.",
+                "Slight limitation of physical activity; comfortable at rest.",
+                "Marked limitation of physical activity; symptoms occur with minimal exertion.",
+                "Inability to carry out any physical activity without discomfort; symptoms present at rest."
+            ],
+            correct: 3,
+            rationale: "Class IV is the most severe level, causing patients to experience symptoms even while sitting or lying still."
+        },
+        {
+            q: "[Day 2] Which medication is the specialist most likely to anticipate for a patient with acute pulmonary edema to rapidly reduce preload and improve respiratory status?",
+            options: [
+                "Oral Metoprolol.",
+                "IV Furosemide.",
+                "IV Epinephrine.",
+                "Subcutaneous Heparin."
+            ],
+            correct: 1,
+            rationale: "Loop diuretics like furosemide act quickly to promote diuresis and reduce preload on the failing heart."
+        },
+        {
+            q: "[Day 2] A patient in the ICU is receiving Norepinephrine for Septic Shock. The specialist notes the patient’s Systemic Vascular Resistance (SVR) is 1,800 dynes/sec/cm−5. What is the specialist’s priority interpretation?",
+            options: [
+                "The dose is too low and should be increased to improve perfusion.",
+                "The patient is exhibiting excessive vasoconstriction and the dose should be titrated down.",
+                "The patient is experiencing a paradoxical reaction to the medication.",
+                "The SVR is within normal limits for a patient in shock."
+            ],
+            correct: 1,
+            rationale: "An SVR of 1,800 is elevated and means the vessels are excessively constricted, which can cause ischemia."
+        },
+        {
+            q: "[Day 2] A patient with a Pulmonary Artery (PA) catheter suddenly develops a waveform that looks like a continuous 'sawtooth' or a steep, tall arterial pulse during a routine flush. What is the specialist’s priority interpretation?",
+            options: [
+                "The catheter has migrated forward into the 'wedge' position.",
+                "The catheter has migrated backward into the Right Ventricle.",
+                "The transducer requires immediate re-zeroing at the phlebostatic axis.",
+                "This is a normal waveform for a patient with pulmonary hypertension."
+            ],
+            correct: 1,
+            rationale: "An RV waveform has a much higher systolic peak than an RA waveform; this migration can cause dangerous ventricular arrhythmias."
+        },
+        {
+            q: "[Day 2] A patient is brought to the ICU following a successful resuscitation from a pulseless VT arrest. The patient remains comatose. Which intervention is the specialist most likely to prioritize for Neuroprotection?",
+            options: [
+                "Rapid infusion of warm Normal Saline to improve cerebral blood flow.",
+                "Targeted Temperature Management (TTM) to between 32°C and 36°C.",
+                "Immediate administration of high-dose corticosteroids to reduce brain swelling.",
+                "Keeping the patient in a Trendelenburg position to increase intracranial pressure."
+            ],
+            correct: 1,
+            rationale: "Targeted Temperature Management is a critical standard used to reduce cerebral metabolic demands after arrest."
+        },
+        {
+            q: "[Day 2] A patient presents with a blood pressure of 210/130 mmHg, severe headache, and blurred vision. The nurse specialist identifies this as a Hypertensive Emergency. What is the primary goal for blood pressure reduction in the first hour?",
+            options: [
+                "Reduce the Mean Arterial Pressure (MAP) by no more than 25%.",
+                "Immediately lower the Systolic BP to below 120 mmHg.",
+                "Decrease the Diastolic BP to 60 mmHg to prevent stroke.",
+                "Maintain the current BP until a CT scan of the head is completed."
+            ],
+            correct: 0,
+            rationale: "Dropping the pressure too fast can cause strokes; a controlled maximum 25% drop in MAP is the initial goal."
+        },
+        {
+            q: "[Day 2] A specialist is caring for a patient with an Arterial Line. The monitor shows a 'square wave' during the flush test that has multiple oscillations (bouncing) after the flush. What does this 'under-damped' finding indicate?",
+            options: [
+                "The blood pressure reading is likely falsely low.",
+                "The blood pressure reading is likely falsely high.",
+                "The system is functioning perfectly with no air bubbles.",
+                "The catheter tip is resting against the vessel wall."
+            ],
+            correct: 1,
+            rationale: "An under-damped system causes excessive ringing and can cause a falsely high estimation of systolic BP."
+        },
+        {
+            q: "[Day 2] A patient is in Neurogenic Shock following a spinal cord injury. Which hemodynamic finding is the most unique 'specialist-level' indicator that differentiates this from other forms of shock?",
+            options: [
+                "Hypotension with a compensatory tachycardia.",
+                "Hypotension accompanied by bradycardia.",
+                "A high Systemic Vascular Resistance (SVR) and cold extremities.",
+                "A significant increase in Pulmonary Artery Wedge Pressure (PAOP)."
+            ],
+            correct: 1,
+            rationale: "Unlike most shocks where the heart speeds up, the loss of sympathetic tone causes a 'low and slow' presentation with both hypotension and bradycardia."
+        },
+
+        // --- DAY 3: Respiratory & Ventilator Management ---
+        {
+            q: "[Day 3] A patient on a mechanical ventilator in Assist-Control (A/C) mode has the following ABG: pH 7.52, PaCO2 28, HCO3 24. The patient is breathing 24 times per minute (Set rate: 14). What is the specialist’s priority action?",
+            options: [
+                "Increase the tidal volume to improve oxygenation.",
+                "Administer sodium bicarbonate to normalize the pH.",
+                "Assess for pain or anxiety and consider sedation.",
+                "Decrease the ventilator’s set respiratory rate."
+            ],
+            correct: 2,
+            rationale: "The high pH and low PaCO2 indicate respiratory alkalosis caused by hyperventilation, often due to pain, anxiety, or the machine settings."
+        },
+        {
+            q: "[Day 3] A patient with ARDS is being ventilated with High PEEP (15 cmH2O). The nurse specialist notes a sudden drop in blood pressure and increased Peak Inspiratory Pressure (PIP). What is the most likely complication?",
+            options: [
+                "Development of a Tension Pneumothorax.",
+                "Improving lung compliance.",
+                "Disconnection of the ventilator circuit.",
+                "Decreased intracranial pressure."
+            ],
+            correct: 0,
+            rationale: "High levels of PEEP can over-distend alveoli, leading to rupture and the development of a pneumothorax, which compromises hemodynamics."
+        },
+        {
+            q: "[Day 3] The specialist is preparing to wean a patient from the ventilator. Which spontaneous breathing trial (SBT) finding indicates the patient is NOT ready for extubation?",
+            options: [
+                "Respiratory rate of 18 breaths per minute.",
+                "Rapid Shallow Breathing Index (RSBI) of 145.",
+                "Heart rate increase of 10 bpm from baseline.",
+                "SpO2 remaining at 94% on FiO2 0.40."
+            ],
+            correct: 1,
+            rationale: "An RSBI greater than 105 is a primary indicator of failure to tolerate an SBT and predicts extubation failure."
+        },
+        {
+            q: "[Day 3] A patient with status asthmaticus is intubated and mechanically ventilated. The specialist notices that the peak inspiratory pressure (PIP) is high, and the expiratory flow tracing does not return to baseline before the next breath begins. What is the specialist's priority intervention?",
+            options: [
+                "Increase the set respiratory rate to wash out CO2.",
+                "Assess for auto-PEEP and optimize I:E ratio.",
+                "Extubate the patient immediately to relieve obstruction.",
+                "Administer a large fluid bolus."
+            ],
+            correct: 1,
+            rationale: "Failure of the expiratory flow to return to zero indicates auto-PEEP (air trapping). The specialist should increase the E-time."
+        },
+        {
+            q: "[Day 3] A patient with a head injury is intubated. The specialist is targeting a PaCO2 of 30-35 mmHg. What is the rationale for permissive hyperventilation in this acute scenario?",
+            options: [
+                "It causes systemic vasodilation.",
+                "It causes cerebral vasoconstriction, reducing ICP.",
+                "It prevents the development of ventilator-associated pneumonia.",
+                "It helps correct metabolic alkalosis."
+            ],
+            correct: 1,
+            rationale: "Lowering CO2 levels causes vasoconstriction of cerebral blood vessels, which decreases cerebral blood volume and lowers high ICP."
+        },
+        {
+            q: "[Day 3] A patient with a tracheostomy tube has a continuous leak from the cuff, and the ventilator keeps alarming low pressure. What is the priority assessment?",
+            options: [
+                "Assess cuff pressure and volume, checking for leaks.",
+                "Increase the PEEP to 20 cmH2O.",
+                "Deflate the cuff completely for 2 hours.",
+                "Administer 100% oxygen."
+            ],
+            correct: 0,
+            rationale: "A continuous leak indicates inadequate seal. Assessing and adjusting cuff pressure ensures the patient is properly ventilated."
+        },
+        {
+            q: "[Day 3] A patient is placed on Pressure Support Ventilation (PSV). The nurse specialist knows that this mode requires which assessment factor to be true?",
+            options: [
+                "The patient must be completely sedated and paralyzed.",
+                "The patient must have a reliable, spontaneous respiratory drive.",
+                "The ventilator delivers a mandatory, timed volume.",
+                "The patient does not trigger the ventilator."
+            ],
+            correct: 1,
+            rationale: "PSV is a spontaneous mode. Every breath is triggered by the patient, so an intact, regular respiratory drive is necessary."
+        },
+        {
+            q: "[Day 3] A patient in the ICU on continuous mechanical ventilation develops a fever, leukocytosis, and new purulent secretions. What priority bundle should the specialist initiate to prevent VAP?",
+            options: [
+                "Daily sedation vacations and HOB elevation to 30–45 degrees.",
+                "Frequent changes of the ventilator circuit every 12 hours.",
+                "Extubation to a non-rebreather mask immediately.",
+                "Initiation of prophylactic antibiotics."
+            ],
+            correct: 0,
+            rationale: "The VAP bundle includes head-of-bed elevation and sedation vacations to prevent aspiration of secretions."
+        },
+        {
+            q: "[Day 3] Which finding indicates that a patient is tolerating a weaning attempt via T-piece trial?",
+            options: [
+                "A respiratory rate of 35 breaths per minute.",
+                "A stable pH of 7.36 and PaO2 of 85 mmHg.",
+                "Development of diaphoresis and paradoxical breathing.",
+                "A sudden increase in blood pressure to 190/100 mmHg."
+            ],
+            correct: 1,
+            rationale: "Stable blood gases show adequate oxygenation and ventilation without mechanical assistance."
+        },
+        {
+            q: "[Day 3] While interpreting an ABG on a patient with chronic bronchitis, the pH is 7.33, PaCO2 58 mmHg, and HCO3 30 mEq/L. What is the specialist’s interpretation?",
+            options: [
+                "Acute respiratory alkalosis.",
+                "Partially compensated respiratory acidosis.",
+                "Fully compensated metabolic alkalosis.",
+                "Combined respiratory and metabolic alkalosis."
+            ],
+            correct: 1,
+            rationale: "A low pH and high PaCO2 show respiratory acidosis, while elevated HCO3 shows that the kidneys are beginning to compensate."
+        },
+        {
+            q: "[Day 3] A patient with an advanced COPD exacerbation has an ABG showing pH 7.26, PaCO2 65 mmHg, and PaO2 48 mmHg. The patient is lethargic and having difficulty clearing secretions. What intervention should the specialist anticipate?",
+            options: [
+                "Administration of high-flow nasal cannula at 100%.",
+                "Non-invasive Positive Pressure Ventilation (NPPV) or Intubation.",
+                "Administering a respiratory stimulant.",
+                "Permissive hypercapnia."
+            ],
+            correct: 1,
+            rationale: "Lethargy combined with high CO2 and low O2 indicates respiratory failure, requiring immediate ventilatory support."
+        },
+        {
+            q: "[Day 3] A patient has a chest tube connected to a dry-suction water-seal system. The nurse specialist notices continuous bubbling in the water-seal chamber. What is the priority interpretation?",
+            options: [
+                "The lung has fully re-expanded.",
+                "There is an air leak in the system or chest cavity.",
+                "The suction pressure is too low.",
+                "The patient’s pleural space has fluid drainage."
+            ],
+            correct: 1,
+            rationale: "Continuous bubbling in the water seal chamber signifies an air leak, whereas intermittent bubbling is normal as air escapes."
+        },
+        {
+            q: "[Day 3] A patient is intubated with a size 8.0 endotracheal tube. The cuff pressure is measured at 35 cmH2O. What complication does this indicate?",
+            options: [
+                "Inadequate seal, causing the ventilator to alarm.",
+                "Excessive pressure, which can cause tracheal mucosal ischemia.",
+                "Normal cuff inflation pressure for an adult patient.",
+                "Migration of the tube into the right mainstem bronchus."
+            ],
+            correct: 1,
+            rationale: "Cuff pressures should not exceed 20-30 cmH2O. Higher pressures compress tracheal capillaries and cause necrosis."
+        },
+        {
+            q: "[Day 3] A patient with a closed head injury has an ICP of 18 mmHg and is receiving mechanical ventilation. The specialist decreases the respiratory rate, causing the PaCO2 to rise to 45 mmHg. What effect will this have on intracranial pressure?",
+            options: [
+                "It will decrease ICP.",
+                "It will increase ICP.",
+                "It will have no effect on ICP.",
+                "It will optimize oxygen delivery."
+            ],
+            correct: 1,
+            rationale: "Hypercapnia (high CO2) causes cerebral vasodilation, which increases cerebral blood volume and raises ICP."
+        },
+        {
+            q: "[Day 3] A patient who suffered near-drowning is intubated. The ABG shows a PaO2 of 55 mmHg on an FiO2 of 1.0. What parameter should the specialist adjust to improve oxygenation?",
+            options: [
+                "Decrease the set respiratory rate.",
+                "Increase the Positive End-Expiratory Pressure (PEEP).",
+                "Decrease the tidal volume.",
+                "Initiate permissive hypercapnia."
+            ],
+            correct: 1,
+            rationale: "PEEP increases alveolar recruitment and prevents collapse in hypoxemia refractory to high FiO2."
+        },
+        {
+            q: "[Day 3] A patient with a suspected pulmonary embolism develops severe dyspnea and hypotension. What is the gold-standard imaging tool to confirm the diagnosis?",
+            options: [
+                "Bedside chest X-ray.",
+                "Computed Tomography Pulmonary Angiogram (CTPA).",
+                "Ventilation-Perfusion (V/Q) scan.",
+                "Echocardiogram."
+            ],
+            correct: 1,
+            rationale: "CTPA is the standard for identifying blockages in the pulmonary vasculature."
+        },
+        {
+            q: "[Day 3] A patient is being weaned from mechanical ventilation using a weaning protocol. Which of the following findings would indicate the need to stop the weaning trial?",
+            options: [
+                "An increase in spontaneous respiratory rate to 14 breaths/min.",
+                "The patient's heart rate increases from 80 to 88 bpm.",
+                "The patient becomes restless, anxious, and diaphoretic.",
+                "SpO2 is 93% on an FiO2 of 0.35."
+            ],
+            correct: 2,
+            rationale: "Restlessness, diaphoresis, and anxiety indicate increased work of breathing and distress, which are criteria to stop the trial."
+        },
+        {
+            q: "[Day 3] A patient with ARDS is being ventilated with low tidal volumes. The specialist considers using Inhaled Nitric Oxide (iNO). What is the primary rationale for this therapy?",
+            options: [
+                "It causes systemic vasodilation.",
+                "It selectively dilates the pulmonary vasculature in ventilated areas.",
+                "It improves the oxygen-carrying capacity of hemoglobin.",
+                "It directly decreases intracranial pressure."
+            ],
+            correct: 1,
+            rationale: "iNO acts as a selective pulmonary vasodilator that improves matching of ventilation and perfusion."
+        },
+        {
+            q: "[Day 3] An ABG on room air reveals a PaO2 of 75 mmHg and a PaCO2 of 38 mmHg. The specialist calculates the A-a gradient. Which of the following best describes the clinical interpretation of the A-a gradient?",
+            options: [
+                "It differentiates between causes of hypoventilation.",
+                "It assesses the integrity of the alveolar-capillary membrane.",
+                "It measures the adequacy of carbon dioxide elimination.",
+                "It estimates the patient's cardiac output."
+            ],
+            correct: 1,
+            rationale: "The A-a gradient measures the difference between alveolar and arterial oxygen, indicating if gas-exchange defects exist within the lung."
+        },
+        {
+            q: "[Day 3] A patient is receiving sedation with Propofol while on mechanical ventilation. Which clinical effect is the primary benefit of using Propofol for a ventilated patient?",
+            options: [
+                "It provides significant pain relief without respiratory depression.",
+                "It rapidly reduces the patient's respiratory drive and anxiety.",
+                "It increases the patient's response to pain.",
+                "It reduces the risk of gastrointestinal bleeding."
+            ],
+            correct: 1,
+            rationale: "Propofol is a short-acting sedative that facilitates synchrony with the ventilator by reducing the patient's respiratory drive."
+        },
+        {
+            q: "[Day 3] The specialist assesses a closed chest-drainage system and notes that the water level in the water-seal chamber does not move when the patient breathes. What is the priority interpretation?",
+            options: [
+                "There is an air leak in the system.",
+                "The lung has fully re-expanded.",
+                "The drainage tubing is kinked or occluded.",
+                "Fluid drainage has stopped."
+            ],
+            correct: 1,
+            rationale: "Tidally moving fluid reflects intrapleural pressure changes; when it ceases, it usually means the lung has re-expanded."
+        },
+        {
+            q: "[Day 3] A patient with chronic daytime hypercapnia and obstructive sleep apnea is being treated with BiPAP. Which diagnosis is associated with this presentation?",
+            options: [
+                "Pickwickian Syndrome (OHS).",
+                "Adult Respiratory Distress Syndrome.",
+                "Pulmonary Embolism.",
+                "Asthma Exacerbation."
+            ],
+            correct: 0,
+            rationale: "Obesity Hypoventilation Syndrome (OHS) involves chronic daytime hypercapnia combined with obstructive sleep apnea."
+        },
+        {
+            q: "[Day 3] A patient with severe COPD on a mechanical ventilator is suspected of having auto-PEEP. Which ventilator adjustment would assist in correcting this problem?",
+            options: [
+                "Increasing the tidal volume.",
+                "Increasing the expiratory time (E-time).",
+                "Increasing the set respiratory rate.",
+                "Decreasing the flow rate."
+            ],
+            correct: 1,
+            rationale: "Allowing a longer expiratory time ensures the lungs have time to empty, which reduces gas-trapping (auto-PEEP)."
+        },
+        {
+            q: "[Day 3] When assessing a patient’s ET tube position, the nurse hears breath sounds on the right side but diminished sounds on the left. What should the specialist do?",
+            options: [
+                "Increase the ventilator tidal volume.",
+                "Pull the tube back by 2 to 3 cm.",
+                "Advance the tube further.",
+                "Request a STAT chest X-ray and suction the airway."
+            ],
+            correct: 1,
+            rationale: "Diminished breath sounds on the left side indicate the tube has advanced into the right mainstem bronchus."
+        },
+        {
+            q: "[Day 3] To prevent ventilator-associated pneumonia (VAP), which intervention is most effective?",
+            options: [
+                "Changing the ventilator tubing every 24 hours.",
+                "Providing oral care with chlorhexidine solution.",
+                "Administering a continuous paralytic agent.",
+                "Adjusting PEEP to greater than 15 cmH2O."
+            ],
+            correct: 1,
+            rationale: "Chlorhexidine oral care reduces bacterial colonization of the oropharynx, a major source of VAP."
+        },
+
+        // --- DAY 4: Neurological & Renal Critical Care Mastery ---
+        {
+            q: "[Day 4] A patient with a traumatic brain injury has an ICP of 22 mmHg and a Blood Pressure of 100/60 mmHg. What is the specialist’s priority interpretation of the patient's Cerebral Perfusion Pressure (CPP)?",
+            options: [
+                "The CPP is 78 mmHg, which is within the optimal range.",
+                "The CPP is 51 mmHg, which is critically low and risks brain ischemia.",
+                "The CPP is 122 mmHg, which increases the risk of cerebral edema.",
+                "The CPP cannot be calculated without the Central Venous Pressure."
+            ],
+            correct: 1,
+            rationale: "CPP is calculated as MAP - ICP. MAP = [(2 x 60) + 100] / 3 = 73.3 mmHg. 73.3 - 22 = 51 mmHg, which is critically low."
+        },
+        {
+            q: "[Day 4] A patient is admitted with a suspected Ischemic Stroke. The specialist knows that for the patient to receive Alteplase (tPA), the blood pressure must be maintained below which threshold?",
+            options: [
+                "160/90 mmHg.",
+                "185/110 mmHg.",
+                "200/120 mmHg.",
+                "140/80 mmHg."
+            ],
+            correct: 1,
+            rationale: "To prevent the risk of hemorrhagic transformation, the blood pressure must be strictly controlled under 185/110 mmHg before and during tPA administration."
+        },
+        {
+            q: "[Day 4] The nurse specialist is caring for a patient with Acute Kidney Injury (AKI). The patient has a potassium level of 6.5 mEq/L and EKG changes. Which medication is administered first to protect the heart from arrhythmias?",
+            options: [
+                "Sodium Polystyrene Sulfonate (Kayexalate).",
+                "IV Insulin and Dextrose.",
+                "IV Calcium Gluconate.",
+                "IV Furosemide."
+            ],
+            correct: 2,
+            rationale: "Calcium gluconate does not lower potassium, but it raises the threshold for cardiac cell firing to prevent lethal arrhythmias."
+        },
+        {
+            q: "[Day 4] A patient with an external ventricular drain (EVD) for ICP monitoring shows a waveform that is 'dampened' and flat. After ensuring the stopcocks are in the correct position, what is the specialist’s next action?",
+            options: [
+                "Flush the EVD vigorously with 10 mL of Normal Saline.",
+                "Check the tubing for air bubbles or kinks and ensure the transducer is at the level of the Foramen of Monro.",
+                "Lower the drainage bag to the floor to increase CSF flow.",
+                "Document the flat waveform as a sign of improved intracranial pressure."
+            ],
+            correct: 1,
+            rationale: "EVDs are highly position-dependent. The tragus is the external landmark for the Foramen of Monro, and lines must not be flushed without an explicit order."
+        },
+        {
+            q: "[Day 4] A patient is receiving Continuous Renal Replacement Therapy (CRRT). The specialist notes the 'Filter Pressure' is rising rapidly. What does this usually indicate?",
+            options: [
+                "The patient’s blood pressure is too high for the machine.",
+                "The filter is becoming 'clogged' with protein or clots and may need replacement.",
+                "The replacement fluid is being infused too slowly.",
+                "The patient is becoming dehydrated."
+            ],
+            correct: 1,
+            rationale: "High filter pressure (or transmembrane pressure) indicates the small pores of the filter are being blocked."
+        },
+        {
+            q: "[Day 4] A patient with a severe head injury is receiving Mannitol 25% IV bolus to treat increased ICP. Which physiological finding should the nurse specialist monitor for as the primary indicator of the medication's effectiveness?",
+            options: [
+                "A decrease in serum osmolality to below 270 mOsm/kg.",
+                "An increase in urine output and a decrease in ICP.",
+                "A sudden increase in blood pressure and heart rate.",
+                "The appearance of 'Kussmaul' breathing patterns."
+            ],
+            correct: 1,
+            rationale: "Mannitol draws fluid from the brain tissue into the vascular space to be excreted by the kidneys."
+        },
+        {
+            q: "[Day 4] A patient is admitted with a spinal cord injury at the T4 level. The nurse specialist notes a sudden onset of severe headache, a BP of 190/110 mmHg, and a heart rate of 48 bpm. What is the priority nursing action?",
+            options: [
+                "Administer a rapid bolus of IV Normal Saline.",
+                "Place the patient in a supine position with the feet elevated.",
+                "Check for bladder distention or fecal impaction and sit the patient upright.",
+                "Prepare the patient for immediate intubation and mechanical ventilation."
+            ],
+            correct: 2,
+            rationale: "These signs point to Autonomic Dysreflexia, a medical emergency. The priority is to remove the noxious stimulus and use gravity to lower the BP."
+        },
+        {
+            q: "[Day 4] During an assessment of a patient with an AKI, the specialist notes the patient has developed Asterixis (flapping hand tremors) and confusion. What is the most likely cause of these neurological findings?",
+            options: [
+                "Acute hyponatremia due to fluid overload.",
+                "Accumulation of nitrogenous waste products (Uremic Encephalopathy).",
+                "A side effect of high-dose loop diuretics.",
+                "Development of an ischemic stroke."
+            ],
+            correct: 1,
+            rationale: "Asterixis is a classic sign of metabolic encephalopathy caused by the buildup of toxins such as urea and ammonia."
+        },
+        {
+            q: "[Day 4] A specialist is caring for a patient post-craniotomy. The patient’s urine output is 500 mL/hour for two consecutive hours, and the urine specific gravity is 1.002. Which condition does the specialist suspect?",
+            options: [
+                "Syndrome of Inappropriate Antidiuretic Hormone (SIADH).",
+                "Diabetes Insipidus (DI).",
+                "Acute Tubular Necrosis (ATN).",
+                "Cerebral Salt Wasting Syndrome."
+            ],
+            correct: 1,
+            rationale: "Damage to the pituitary gland during surgery can cause DI, characterized by high volumes of dilute urine and low specific gravity."
+        },
+        {
+            q: "[Day 4] A patient with Chronic Kidney Disease (CKD) is scheduled for a CT scan with IV contrast. To prevent Contrast-Induced Nephropathy, which specialist-level intervention is most recommended?",
+            options: [
+                "Administering a dose of Vitamin K before the scan.",
+                "Aggressive hydration with IV Isotonic fluids and potentially N-acetylcysteine.",
+                "Restricting all fluid intake for 12 hours before the procedure.",
+                "Encouraging the patient to hold their breath during the injection."
+            ],
+            correct: 1,
+            rationale: "Pre-procedure hydration helps flush the kidneys, while N-acetylcysteine may provide antioxidant protection to renal cells."
+        },
+        {
+            q: "[Day 4] A patient is being evaluated for Brain Death after a massive subarachnoid hemorrhage. Which clinical finding is a required component of the brain death examination?",
+            options: [
+                "Presence of a weak withdrawal reflex to painful stimuli.",
+                "Absence of corneal, pupillary, and gag reflexes.",
+                "A Glascow Coma Scale (GCS) score of 5.",
+                "Spontaneous respirations when the ventilator is disconnected for 30 seconds."
+            ],
+            correct: 1,
+            rationale: "Brain death requires the total and irreversible loss of all brain functions, including brainstem reflexes."
+        },
+        {
+            q: "[Day 4] A patient with Chronic Kidney Disease (CKD) presents with deep, rapid, and labored respirations (Kussmaul breathing). The specialist interprets this as a compensatory mechanism for which acid-base imbalance?",
+            options: [
+                "Metabolic Alkalosis.",
+                "Respiratory Acidosis.",
+                "Metabolic Acidosis.",
+                "Respiratory Alkalosis."
+            ],
+            correct: 2,
+            rationale: "In renal failure, the body cannot excrete metabolic acids. The lungs compensate by blowing off CO2 through rapid, deep breaths to raise the pH."
+        },
+        {
+            q: "[Day 4] A specialist is monitoring a patient's ICP waveform. They notice that the second peak (P2, tidal wave) is higher than the first peak (P1, percussion wave). What does this 'P2 > P1' finding specifically indicate?",
+            options: [
+                "The patient has excellent intracranial compliance.",
+                "The patient's brain is well-perfused and stable.",
+                "The patient has decreased intracranial compliance and is at high risk for an ICP spike.",
+                "The ICP transducer is positioned too low and needs to be leveled."
+            ],
+            correct: 2,
+            rationale: "When P2 is higher than P1, it means the brain can no longer absorb pressure and compliance is reduced."
+        },
+        {
+            q: "[Day 4] A patient in the ICU has developed Acute Tubular Necrosis (ATN). During the 'Oliguric Phase,' the specialist should be most vigilant for which life-threatening electrolyte complication?",
+            options: [
+                "Hypercalcemia.",
+                "Hypokalemia.",
+                "Hypernatremia.",
+                "Hyperkalemia."
+            ],
+            correct: 3,
+            rationale: "When urine output drops significantly, the kidneys cannot excrete potassium, leading to potentially lethal cardiac arrhythmias."
+        },
+        {
+            q: "[Day 4] A patient with a head injury begins to exhibit Decerebrate Posturing (extension of the arms and legs, pronation of the arms). Where does the specialist localize this level of brain dysfunction?",
+            options: [
+                "The cerebral cortex.",
+                "The upper brainstem (midbrain or pons).",
+                "The spinal cord only.",
+                "The cerebellum."
+            ],
+            correct: 1,
+            rationale: "Decerebrate posturing indicates damage to the midbrain or pons."
+        },
+        {
+            q: "[Day 4] A patient undergoing hemodialysis for the first time suddenly develops a headache, nausea, restlessness, and a slight decrease in level of consciousness. The specialist suspects Dialysis Disequilibrium Syndrome. What is the best physiological explanation for this?",
+            options: [
+                "A rapid drop in blood pressure causing cerebral hypoperfusion.",
+                "Rapid removal of urea from the blood, causing an osmotic shift of water into the brain cells.",
+                "An allergic reaction to the synthetic membrane of the dialyzer.",
+                "Air embolism entering the venous system through the dialysis catheter."
+            ],
+            correct: 1,
+            rationale: "If urea is cleared from the blood faster than from the brain, the high concentration in the brain draws water in, causing cerebral edema."
+        },
+        {
+            q: "[Day 4] A patient with a Subarachnoid Hemorrhage (SAH) is at high risk for vasospasm between days 3 and 14. Which medication is specifically indicated to prevent this complication?",
+            options: [
+                "IV Heparin.",
+                "Oral or IV Nimodipine.",
+                "IV Phenytoin.",
+                "Oral Warfarin."
+            ],
+            correct: 1,
+            rationale: "Nimodipine is a highly selective calcium channel blocker that reduces ischemic deficits caused by vasospasm in SAH patients."
+        },
+        {
+            q: "[Day 4] A specialist is caring for a patient with a spinal cord injury who is in Spinal Shock. Which finding indicates that spinal shock is resolving?",
+            options: [
+                "A return of the bulbocavernosus reflex.",
+                "A sudden drop in blood pressure and heart rate.",
+                "Complete loss of all sensation below the level of injury.",
+                "Permanent flaccid paralysis of the lower extremities."
+            ],
+            correct: 0,
+            rationale: "Spinal shock is a temporary state of electrical silence. The return of reflexes signifies the end of the shock phase."
+        },
+        {
+            q: "[Day 4] A patient with AKI is receiving Sodium Polystyrene Sulfonate (Kayexalate). What is the specialist’s priority assessment to ensure the medication can be safely administered?",
+            options: [
+                "Presence of active bowel sounds and no signs of ileus.",
+                "A baseline manual blood pressure in both arms.",
+                "The patient's ability to perform a 24-hour urine collection.",
+                "Assessment of the patient’s gag reflex."
+            ],
+            correct: 0,
+            rationale: "Kayexalate can cause intestinal necrosis if the bowel is not moving."
+        },
+        {
+            q: "[Day 4] A patient has an Intracranial Pressure (ICP) of 15 mmHg and a Mean Arterial Pressure (MAP) of 95 mmHg. The specialist calculates the Cerebral Perfusion Pressure (CPP) to be:",
+            options: [
+                "110 mmHg.",
+                "6.3 mmHg.",
+                "80 mmHg.",
+                "142 mmHg."
+            ],
+            correct: 2,
+            rationale: "CPP is calculated as MAP - ICP. Therefore, 95 - 15 = 80 mmHg, which is well within the ideal range."
+        },
+        {
+            q: "[Day 4] A patient with a large intracranial tumor suddenly develops a dilated, non-reactive pupil on the right side and a decreasing level of consciousness. The specialist recognizes this as a sign of which herniation syndrome?",
+            options: [
+                "Central Herniation.",
+                "Uncal Herniation (transtentorial).",
+                "Tonsillar Herniation.",
+                "Cingulate (subfalcine) Herniation."
+            ],
+            correct: 1,
+            rationale: "In uncal herniation, the uncus pushes against the oculomotor nerve, causing fixed and dilated pupils on the affected side."
+        },
+        {
+            q: "[Day 4] A patient in the 'Diuretic Phase' of Acute Tubular Necrosis (ATN) has a urine output of 400 mL/hour. Which electrolyte imbalance should the nurse specialist prioritize monitoring for during this specific phase?",
+            options: [
+                "Hypermagnesemia.",
+                "Hypokalemia and Hyponatremia.",
+                "Hyperkalemia and Hypercalcemia.",
+                "Metabolic Alkalosis."
+            ],
+            correct: 1,
+            rationale: "In the diuretic phase, the kidneys cannot yet concentrate urine or reabsorb electrolytes, leading to massive losses of potassium and sodium."
+        },
+        {
+            q: "[Day 4] A specialist is assessing a patient with a suspected brainstem injury. When the specialist turns the patient's head rapidly to the side, the eyes move in the opposite direction (staying fixed on a center point). How should the nurse document this finding?",
+            options: [
+                "Positive Doll’s Eyes (Normal Oculocephalic Reflex).",
+                "Negative Doll’s Eyes (Abnormal Oculocephalic Reflex).",
+                "Presence of Nystagmus.",
+                "Oculovestibular failure."
+            ],
+            correct: 0,
+            rationale: "Doll's eyes are a normal reflex in a comatose patient, showing that brainstem pathways remain intact."
+        },
+        {
+            q: "[Day 4] A patient is receiving Peritoneal Dialysis. The specialist notes that the 'effluent' (drainage fluid) has become cloudy and opaque. What is the priority nursing action?",
+            options: [
+                "Document this as a normal finding of protein removal.",
+                "Obtain a sample for culture and notify the provider of suspected peritonitis.",
+                "Increase the dwell time to allow for better filtration.",
+                "Warm the next bag of dialysate to a higher temperature."
+            ],
+            correct: 1,
+            rationale: "Cloudy drainage is the earliest sign of peritonitis and requires prompt medical and antibiotic intervention."
+        },
+        {
+            q: "[Day 4] A patient with a head injury is being maintained with a PCO2 of 30–35 mmHg. What is the specialist’s rationale for maintaining a 'low-normal' carbon dioxide level?",
+            options: [
+                "To promote cerebral vasodilation and increase blood flow.",
+                "To cause mild cerebral vasoconstriction to help lower intracranial pressure.",
+                "To prevent the development of metabolic acidosis.",
+                "To increase the oxygen-carrying capacity of the hemoglobin."
+            ],
+            correct: 1,
+            rationale: "Carbon dioxide is a potent vasodilator. By keeping the PCO2 on the lower end of normal, the specialist induces mild vasoconstriction to lower ICP."
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let examineeName = "";
+
+    function startQuiz() {
+        const nameInput = document.getElementById('examinee-name').value.trim();
+        if (!nameInput) {
+            alert("Please enter your name to start.");
+            return;
+        }
+        examineeName = nameInput;
+        document.getElementById('name-screen').style.display = 'none';
+        document.getElementById('quiz-container').style.display = 'block';
+        initQuiz();
+    }
+
+    function initQuiz() {
+        const container = document.getElementById('quiz-container');
+        questions.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = `question-card ${index === 0 ? 'active' : ''}`;
+            card.innerHTML = `
+                <h3>Question ${index + 1} of ${questions.length}</h3>
+                <p>${q.q}</p>
+                ${q.options.map((opt, i) => `<div class="option" onclick="selectOption(${index}, ${i}, this)">${opt}</div>`).join('')}
+                <div class="rationale" id="rationale-${index}"><strong>Rationale:</strong> ${q.rationale}</div>
+                <button class="btn-nav" id="next-btn-${index}" onclick="nextQuestion()" style="display:none">Next Question</button>
+            `;
+            container.appendChild(card);
+        });
+        updateProgress();
+    }
+
+    function selectOption(qIndex, oIndex, element) {
+        const card = document.querySelectorAll('.question-card')[qIndex];
+        const options = card.querySelectorAll('.option');
+        
+        if (card.querySelector('.selected')) return;
+
+        element.classList.add('selected');
+        const rationale = card.querySelector('.rationale');
+        rationale.style.display = 'block';
+        
+        if (oIndex === questions[qIndex].correct) {
+            score++;
+            element.style.backgroundColor = "#27ae60";
+            element.style.color = "white";
+        } else {
+            element.style.backgroundColor = "#e74c3c";
+            element.style.color = "white";
+            options[questions[qIndex].correct].style.backgroundColor = "#27ae60";
+            options[questions[qIndex].correct].style.color = "white";
+        }
+
+        document.getElementById(`next-btn-${qIndex}`).style.display = 'block';
+    }
+
+    function nextQuestion() {
+        const cards = document.querySelectorAll('.question-card');
+        cards[currentQuestionIndex].classList.remove('active');
+        currentQuestionIndex++;
+
+        updateProgress();
+
+        if (currentQuestionIndex < questions.length) {
+            cards[currentQuestionIndex].classList.add('active');
+        } else {
+            showResults();
+        }
+    }
+
+    function updateProgress() {
+        const percent = (currentQuestionIndex / questions.length) * 100;
+        document.getElementById('progress-bar').style.width = percent + '%';
+    }
+
+    function showResults() {
+        document.getElementById('quiz-container').style.display = 'none';
+        const results = document.getElementById('results-screen');
+        results.style.display = 'block';
+        
+        document.getElementById('display-name').innerText = examineeName;
+        document.getElementById('score-text').innerText = `You scored ${score} out of ${questions.length} correct.`;
+        
+        const percentage = ((score / questions.length) * 100).toFixed(1);
+        document.getElementById('percentage-text').innerText = `Percentage: ${percentage}%`;
+    }
+</script>
+
+</body>
+</html>
